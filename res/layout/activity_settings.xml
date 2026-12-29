@@ -1,0 +1,1624 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/md_surface">
+
+    <!-- 顶部应用栏（固定） -->
+        <!-- 顶部应用栏（Material You 风格） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="4dp"
+            android:paddingBottom="18dp">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@mipmap/ic_launcher"
+                android:contentDescription="@string/app_name" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/md_on_surface" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="连接 · 内置 AI · 语音 · 抓取 · OTA · 控制"
+                    android:textSize="12sp"
+                    android:textColor="@color/md_on_surface_variant"
+                    android:paddingTop="2dp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Material You"
+                android:textSize="11sp"
+                android:textColor="@color/md_on_primary_container"
+                android:background="@drawable/bg_chip"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp" />
+        </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/md_outline_variant" />
+
+    <!-- 分页内容区 -->
+    <FrameLayout
+        android:id="@+id/nav_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- 导航页：连接 -->
+        <ScrollView
+            android:id="@+id/page_connection"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:paddingBottom="24dp">
+
+        <!-- 说明卡 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/intro"
+                android:textSize="13sp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/md_on_surface_variant" />
+        </LinearLayout>
+
+        <!-- 服务器连接 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="服务器连接"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/md_on_surface"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="一键切换预设（也可直接编辑下方地址）"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingBottom="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="6dp">
+
+                <Button
+                    android:id="@+id/btn_server_ihuatek"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_button_tonal"
+                    android:text="原厂备用 · ihuatek"
+                    android:textSize="12sp"
+                    android:textColor="@color/md_on_secondary_container"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp" />
+
+                <Button
+                    android:id="@+id/btn_server_custom"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_button_tonal"
+                    android:text="自制服务器"
+                    android:textSize="12sp"
+                    android:textColor="@color/md_on_secondary_container"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_server_preset_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="11sp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingBottom="10dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="HTTP / HTTPS 接口域名"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingBottom="6dp" />
+
+            <EditText
+                android:id="@+id/et_base_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:hint="@string/hint_base_url"
+                android:inputType="textUri"
+                android:singleLine="true"
+                android:padding="12dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textSize="14sp"
+                android:textColor="@color/md_on_surface"
+                android:textColorHint="@color/md_outline" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="WebSocket 地址（AI 对话）"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="14dp"
+                android:paddingBottom="6dp" />
+
+            <EditText
+                android:id="@+id/et_ws_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:hint="@string/hint_ws_url"
+                android:inputType="textUri"
+                android:singleLine="true"
+                android:padding="12dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textSize="14sp"
+                android:textColor="@color/md_on_surface"
+                android:textColorHint="@color/md_outline" />
+
+            <Switch
+                android:id="@+id/cb_disable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="关闭域名替换（原厂生产域名已失效，不推荐）"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:buttonTint="@color/md_primary"
+                android:layout_marginTop="14dp" />
+        </LinearLayout>
+
+        <!-- 设备绑定校验绕过 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="设备绑定校验"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/md_on_surface"
+                android:paddingBottom="10dp" />
+
+            <Switch
+                android:id="@+id/cb_bypass_device"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="绕过服务器设备校验（解决「服务器绑定失败」）"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:buttonTint="@color/md_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="设备 MAC（留空放行任意设备）"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp" />
+
+            <EditText
+                android:id="@+id/et_device_mac"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:hint="XX:XX:XX:XX:XX:XX"
+                android:inputType="text"
+                android:singleLine="true"
+                android:padding="12dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textSize="14sp"
+                android:textColor="@color/md_on_surface"
+                android:textColorHint="@color/md_outline" />
+        </LinearLayout>
+
+        <!-- 首页外观 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="首页外观"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/md_on_surface"
+                android:paddingBottom="10dp" />
+
+            <Switch
+                android:id="@+id/cb_replace_images"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="启用首页图片替换（已内置狐狸顶部卡片，可用 aimon_hook 目录热替换）"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:buttonTint="@color/md_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="本模块界面采用 Material You 动态取色，随系统壁纸与深浅色自动变化；Aimon 应用本身配色保持不变。"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="10dp" />
+        </LinearLayout>
+
+        <!-- 状态卡 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="当前生效配置"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/md_on_surface"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tv_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/md_on_surface_variant" />
+        </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+        <!-- 导航页：内置 AI -->
+        <ScrollView
+            android:id="@+id/page_ai"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true" android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:paddingBottom="24dp">
+
+        <!-- 内置 AI 服务器（本机终端） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="内置 AI 服务器"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/md_on_surface"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="在本机 127.0.0.1 启动 WebSocket 服务，自动接管 AI 对话，无需外部部署（需 Aimon 有网络权限访问大模型接口）"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingBottom="10dp" />
+
+            <Switch
+                android:id="@+id/sw_local_ai"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="开启内置 AI 服务器（独立开关）"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:buttonTint="@color/md_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="大模型接口 Base URL（OpenAI 兼容）"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp" />
+
+            <EditText
+                android:id="@+id/et_llm_base"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:hint="https://api.openai.com/v1"
+                android:inputType="textUri"
+                android:singleLine="true"
+                android:padding="12dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textSize="14sp"
+                android:textColor="@color/md_on_surface"
+                android:textColorHint="@color/md_outline" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="大模型 API Key"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp" />
+
+            <EditText
+                android:id="@+id/et_llm_key"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:hint="sk-..."
+                android:inputType="text"
+                android:singleLine="true"
+                android:padding="12dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textSize="14sp"
+                android:textColor="@color/md_on_surface"
+                android:textColorHint="@color/md_outline" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="角色提示词（System Prompt，定义宠物性格）"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp" />
+
+            <EditText
+                android:id="@+id/et_system_prompt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:hint="你是一只可爱、活泼的橙色小狐狸宠物…"
+                android:inputType="textMultiLine"
+                android:minLines="3"
+                android:maxLines="6"
+                android:gravity="top|start"
+                android:padding="12dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:textColorHint="@color/md_outline" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:orientation="vertical"
+                    android:paddingEnd="6dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="模型名"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingBottom="6dp" />
+
+                    <EditText
+                        android:id="@+id/et_llm_model"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_field"
+                        android:hint="gpt-4o-mini"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:padding="12dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="13sp"
+                        android:textColor="@color/md_on_surface"
+                        android:textColorHint="@color/md_outline" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="6dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="本机端口"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingBottom="6dp" />
+
+                    <EditText
+                        android:id="@+id/et_local_ai_port"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_field"
+                        android:hint="8000"
+                        android:inputType="number"
+                        android:singleLine="true"
+                        android:padding="12dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="13sp"
+                        android:textColor="@color/md_on_surface"
+                        android:textColorHint="@color/md_outline" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 实时终端日志 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="服务终端日志"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="14dp"
+                android:paddingBottom="6dp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:background="@drawable/bg_terminal"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tv_terminal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="等待启动…\n开启上方开关并重启 Aimon 后，服务日志会显示在这里。"
+                    android:textSize="11sp"
+                    android:lineSpacingExtra="3dp"
+                    android:typeface="monospace"
+                    android:textColor="#C8E6C9" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp">
+
+                <Button
+                    android:id="@+id/btn_refresh_log"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/bg_button_tonal"
+                    android:text="刷新日志"
+                    android:textAllCaps="false"
+                    android:textColor="@color/md_on_secondary_container"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btn_clear_log"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/bg_button_tonal"
+                    android:text="清空日志"
+                    android:textAllCaps="false"
+                    android:textColor="@color/md_on_secondary_container"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btn_restart_aimon"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1.2"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:text="重启 Aimon"
+                    android:textAllCaps="false"
+                    android:textColor="@color/md_on_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+        <!-- 导航页：语音 -->
+        <ScrollView
+            android:id="@+id/page_voice"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true" android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:paddingBottom="24dp">
+
+        <!-- 离线语音识别 STT（资源包与 APK 分离，按需导入） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="离线语音识别 STT（按需导入 Vosk 中文包）"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/md_on_surface"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="APK 已瘦身：66MB 中文模型与 17MB native 库不再内置。需要离线识别时，点下方「导入 STT 包」选择 AimonSTT-Pack.zip，模块自动解压到 Aimon 私有目录；开启开关并重启 Aimon 后生效，无需任何 API Key。识别失败时自动回退云端 /audio/transcriptions（需填 LLM Key）。"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingBottom="10dp" />
+
+            <TextView
+                android:id="@+id/tv_stt_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="资源包状态：未导入"
+                android:textSize="12sp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingBottom="10dp" />
+
+            <Button
+                android:id="@+id/btn_import_stt"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_button_primary"
+                android:text="导入 STT 包（选择 zip）"
+                android:textAllCaps="false"
+                android:textColor="@color/md_on_primary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btn_remove_stt"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_tonal"
+                android:text="删除 STT 包（释放约 83MB）"
+                android:textAllCaps="false"
+                android:textColor="@color/md_on_secondary_container"
+                android:textSize="13sp" />
+
+            <Switch
+                android:id="@+id/sw_stt_local"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="开启离线中文 STT（需先导入资源包）"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:buttonTint="@color/md_primary" />
+        </LinearLayout>
+
+        <!-- 语音合成 TTS（阿里云百炼 Sambert，让狐狸真正开口） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="语音合成 TTS（阿里云百炼）"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/md_on_surface"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="先用 Sambert 把回复合成成语音，经 OGG/Opus 下发给 Aimon 播放，狐狸真正开口说话。需先开启上方「内置 AI 服务器」；对话大脑仍需另填 OpenAI 兼容的大模型 Key（本 Key 仅支持语音合成，不含对话与识别）。"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingBottom="10dp" />
+
+            <Switch
+                android:id="@+id/sw_tts_enabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="开启语音合成（独立开关）"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:buttonTint="@color/md_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="阿里云百炼 API Key（sk- 开头）"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp" />
+
+            <EditText
+                android:id="@+id/et_tts_key"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:hint="sk-..."
+                android:inputType="text"
+                android:singleLine="true"
+                android:padding="12dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:textColorHint="@color/md_outline" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="音色模型名"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp" />
+
+            <EditText
+                android:id="@+id/et_tts_model"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:hint="sambert-zhide-v1"
+                android:inputType="text"
+                android:singleLine="true"
+                android:padding="12dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:textColorHint="@color/md_outline" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="可选音色：sambert-zhide-v1（知德·新闻男声）、sambert-zhiying-v1（知颖·软萌童声）、sambert-zhiyue-v1（知悦·温柔女声）、sambert-zhimiao-emo-v1（知妙·多情感女声）等，需在百炼控制台开通对应模型。"
+                android:textSize="11sp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="8dp" />
+        </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+        <!-- 导航页：抓取 -->
+        <ScrollView
+            android:id="@+id/page_capture"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true" android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:paddingBottom="24dp">
+
+        <!-- 角色设定抓取（独立开关） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="角色设定抓取（独立 Hook）"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/md_on_surface"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Aimon 原版小狐狸的人设由服务端下发，APK 内没有写死。开启后抓取 roleName / roleDesc / resourceUrl 与命中角色字段的响应原文，用于还原内置 AI 的角色提示词。"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingBottom="10dp" />
+
+            <Switch
+                android:id="@+id/sw_capture_role"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="开启角色设定抓取（独立开关）"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:buttonTint="@color/md_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="抓取结果（role_capture.log）"
+                android:textSize="12sp"
+                android:textColor="@color/md_on_surface_variant"
+                android:paddingTop="14dp"
+                android:paddingBottom="6dp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="170dp"
+                android:background="@drawable/bg_terminal"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tv_role_capture"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="等待抓取…\n开启上方开关、重启 Aimon 并进入主页面后，点「刷新抓取」查看服务端下发的角色设定。"
+                    android:textSize="11sp"
+                    android:lineSpacingExtra="3dp"
+                    android:typeface="monospace"
+                    android:textColor="#C8E6C9" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp">
+
+                <Button
+                    android:id="@+id/btn_refresh_role"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/bg_button_tonal"
+                    android:text="刷新抓取"
+                    android:textAllCaps="false"
+                    android:textColor="@color/md_on_secondary_container"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btn_clear_role"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/bg_button_tonal"
+                    android:text="清空抓取"
+                    android:textAllCaps="false"
+                    android:textColor="@color/md_on_secondary_container"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btn_apply_role"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1.3"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:text="填入角色提示词"
+                    android:textAllCaps="false"
+                    android:textColor="@color/md_on_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 导航页：强制控制 -->
+        <ScrollView
+            android:id="@+id/page_control"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true" android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:paddingBottom="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card"
+                    android:padding="16dp"
+                    android:layout_marginBottom="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="强制控制（直连 BLE）"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingBottom="4dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="绕过语音识别、WebSocket 与大模型，直接调用 Aimon 的 FissionSdkBleManage.setOrderAnim() 向玩具下发动作。需先在 LSPosed 中启用模块并重启 Aimon 一次以注册控制接收器，且玩具蓝牙处于已连接状态。"
+                        android:textSize="12sp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btn_control_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_button_tonal"
+                        android:text="查询连接状态"
+                        android:textAllCaps="false"
+                        android:textColor="@color/md_on_secondary_container"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tv_control_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="尚未查询"
+                        android:textSize="12sp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingTop="10dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card"
+                    android:padding="16dp"
+                    android:layout_marginBottom="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="强制动作（8 个已映射）"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingBottom="10dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+                        <Button
+                            android:id="@+id/btn_act_sit"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="4dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="坐下 · act_sit"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                        <Button
+                            android:id="@+id/btn_act_down"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="趴下 · act_down"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+                        <Button
+                            android:id="@+id/btn_act_good"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="4dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="乖 · act_good"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                        <Button
+                            android:id="@+id/btn_act_hi"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="你好 · act_hi"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+                        <Button
+                            android:id="@+id/btn_act_shake"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="4dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="握手 · act_shake"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                        <Button
+                            android:id="@+id/btn_act_jump"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="跳 · act_jump"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <Button
+                            android:id="@+id/btn_act_kiss"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="4dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="亲亲 · act_kiss"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                        <Button
+                            android:id="@+id/btn_act_wag"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="摇尾巴 · act_wag"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card"
+                    android:padding="16dp"
+                    android:layout_marginBottom="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="自定义动作 Key / 枚举直发"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingBottom="8dp" />
+
+                    <EditText
+                        android:id="@+id/et_force_key"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_field"
+                        android:hint="act_sit 或 AI_PET_ORDER_ANIM_SIT_DOWN"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:padding="12dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="13sp"
+                        android:textColor="@color/md_on_surface"
+                        android:textColorHint="@color/md_outline" />
+
+                    <Button
+                        android:id="@+id/btn_force_key"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:text="立即下发"
+                        android:textAllCaps="false"
+                        android:textColor="@color/md_on_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="可用枚举：AI_PET_ORDER_ANIM_SIT_DOWN / LIE_DOWN / GOOD / SAY_HI / SHAKE_HAND / JUMP / KISS / WAG_TAIL（原包枚举仅此 8 个，act_bang 无映射）"
+                        android:textSize="11sp"
+                        android:lineSpacingExtra="2dp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingTop="10dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="强制触发打卡（模拟坐标）"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingBottom="4dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="调用原包 CheckInManager.handleOnStartCheckInEventDebug()，等价于模拟玩具顶部按键 + 使用内置调试坐标（31.979383, 118.763625）走完定位/POI 推送流程。注意：会真实向服务器写入打卡记录，服务端仍可能校验每日次数与位置真实性，请谨慎使用。"
+                        android:textSize="12sp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btn_force_checkin"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:text="触发模拟打卡"
+                        android:textAllCaps="false"
+                        android:textColor="@color/md_on_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="控制日志（force_control.log）"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="6dp" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:background="@drawable/bg_terminal"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:id="@+id/tv_control_log"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="等待操作…\n重启 Aimon 后点上方按钮，执行结果会显示在这里。"
+                            android:textSize="11sp"
+                            android:lineSpacingExtra="3dp"
+                            android:typeface="monospace"
+                            android:textColor="#C8E6C9" />
+                    </HorizontalScrollView>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="10dp">
+
+                        <Button
+                            android:id="@+id/btn_refresh_control_log"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="5dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="刷新日志"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_clear_control_log"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="5dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="清空日志"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 导航页：OTA -->
+        <ScrollView
+            android:id="@+id/page_ota"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true" android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:paddingBottom="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card"
+                    android:padding="16dp"
+                    android:layout_marginBottom="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="OTA 固件与下载链接提取"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingBottom="4dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="默认阻止 Aimon 自动发起 OTA 版本检查，避免进入设备升级页或蓝牙重连时莫名其妙触发检查。需要抓取固件时，先关闭「阻止自动 OTA 检查」并重启 Aimon，再到「设置 → 设备升级」检查下载；模块会抓取下载地址，并在 Aimon 删除临时文件前把 update.zip 与解压固件复制到 /sdcard/Android/data/com.aimon.toys/files/aimon_hook/ota_extract/。「只提取不刷机」会拦截 BLE 固件推送。"
+                        android:textSize="12sp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingBottom="10dp" />
+
+                    <Switch
+                        android:id="@+id/sw_ota_extract"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="开启 OTA 链接与固件提取（默认开）"
+                        android:textSize="13sp"
+                        android:textColor="@color/md_on_surface"
+                        android:buttonTint="@color/md_primary" />
+
+                    <Switch
+                        android:id="@+id/sw_ota_block_auto_check"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="阻止自动 OTA 检查（默认开，抓取时须关闭）"
+                        android:textSize="13sp"
+                        android:textColor="@color/md_on_surface"
+                        android:buttonTint="@color/md_primary"
+                        android:layout_marginTop="6dp" />
+
+                    <Switch
+                        android:id="@+id/sw_ota_block_flash"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="只提取不刷机（拦截 BLE 固件推送，默认开）"
+                        android:textSize="13sp"
+                        android:textColor="@color/md_on_surface"
+                        android:buttonTint="@color/md_primary"
+                        android:layout_marginTop="6dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="抓取结果（ota_extract.log）"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="6dp" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:background="@drawable/bg_terminal"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:id="@+id/tv_ota_info"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="等待抓取…\n在 Aimon 中触发一次 OTA 检查/下载后，点「刷新」查看固件链接与提取清单。"
+                            android:textSize="11sp"
+                            android:lineSpacingExtra="3dp"
+                            android:typeface="monospace"
+                            android:textColor="#C8E6C9" />
+                    </HorizontalScrollView>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="10dp">
+
+                        <Button
+                            android:id="@+id/btn_refresh_ota"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="5dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="刷新"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_export_ota"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1.2"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginEnd="5dp"
+                            android:background="@drawable/bg_button_primary"
+                            android:text="导出到 Download"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_primary"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_clear_ota"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="0.8"
+                            android:layout_marginStart="5dp"
+                            android:background="@drawable/bg_button_tonal"
+                            android:text="清空"
+                            android:textAllCaps="false"
+                            android:textColor="@color/md_on_secondary_container"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- 常驻保存 / 重置 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/md_outline_variant" />
+
+        <!-- 操作按钮 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingBottom="8dp">
+
+            <Button
+                android:id="@+id/btn_save"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_button_primary"
+                android:text="@string/btn_save"
+                android:textAllCaps="false"
+                android:textColor="@color/md_on_primary"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btn_reset"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_button_tonal"
+                android:text="@string/btn_reset"
+                android:textAllCaps="false"
+                android:textColor="@color/md_on_secondary_container"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+    <!-- 底部 Material You 导航栏 -->
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@color/md_surface_container_high"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp">
+
+            <LinearLayout
+                android:id="@+id/nav_connection"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/bg_nav_active"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/nav_connection_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_connection"
+                    android:contentDescription="连接" />
+
+                <TextView
+                    android:id="@+id/nav_connection_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="连接"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:paddingTop="3dp"
+                    android:textColor="@color/md_on_secondary_container" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_ai"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/nav_ai_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_ai"
+                    android:contentDescription="内置 AI" />
+
+                <TextView
+                    android:id="@+id/nav_ai_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="内置 AI"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:paddingTop="3dp"
+                    android:textColor="@color/md_on_surface_variant" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_voice"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/nav_voice_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_voice"
+                    android:contentDescription="语音" />
+
+                <TextView
+                    android:id="@+id/nav_voice_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="语音"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:paddingTop="3dp"
+                    android:textColor="@color/md_on_surface_variant" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_capture"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/nav_capture_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_capture"
+                    android:contentDescription="抓取" />
+
+                <TextView
+                    android:id="@+id/nav_capture_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="抓取"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:paddingTop="3dp"
+                    android:textColor="@color/md_on_surface_variant" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_ota"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/nav_ota_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_ota"
+                    android:contentDescription="OTA" />
+
+                <TextView
+                    android:id="@+id/nav_ota_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OTA"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:paddingTop="3dp"
+                    android:textColor="@color/md_on_surface_variant" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_control"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/nav_control_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_nav_control"
+                    android:contentDescription="控制" />
+
+                <TextView
+                    android:id="@+id/nav_control_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="控制"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:paddingTop="3dp"
+                    android:textColor="@color/md_on_surface_variant" />
+            </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>
