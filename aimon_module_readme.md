@@ -1,4 +1,4 @@
-# Aimon 模块 + 自建 AI 聊天服务端
+# Aimon 模块 + 自建 AI 聊天服务端（v1.0）
 
 ## 文件说明
 - `AimonDomainHook.apk`：LSPosed 模块（域名重定向 + 设备绑定校验绕过 + 首页图片替换 + 内置本机 AI 服务器 + 角色设定抓取 Hook + **OTA 固件与下载链接提取** + **强制控制（直发 BLE 动作 / 模拟打卡）** + 法务链接重定向 + 阿里云百炼 TTS 语音合成；**模块设置页采用 Material You 动态取色主题，Aimon 应用本身配色不变**；主页狐狸已恢复原厂蓝色：`character_default.png` 为原厂蓝狐狸，`home_top.png` 为保留的暖橙倾斜卡片 + 原厂蓝狐狸；**APK 已瘦身至约 1.2MB，离线 STT 模型与 so 不再内置**）

@@ -5,5 +5,5 @@
     <string name="hint_ws_url">WebSocket 地址，例如 ws://192.168.1.10:8000/ws</string>
     <string name="btn_save">保存配置</string>
     <string name="btn_reset">恢复默认</string>
-    <string name="intro">默认使用原厂备用服务器 https://aimon.ihuatek.com（原生产域名已失效），可在上方一键切换到自制服务器，或直接编辑下方地址。\n\n设备 MAC 默认为空，留空即放行任意设备（自动读取扫码设备的 MAC）；如需固定，可自行填写。\n\n在 LSPosed 中启用本模块并勾选 Aimon（com.aimon.toys），强制停止 Aimon 后重新打开即生效。WebSocket 留空时自动按 HTTP 域名推导 ws(s)://域名/ws。</string>
+    <string name="intro">aimonhook v1.0\n\n默认使用原厂备用服务器 https://aimon.ihuatek.com（原生产域名已失效），可在上方一键切换到自制服务器，或直接编辑下方地址。\n\n设备 MAC 默认为空，留空即放行任意设备（自动读取扫码设备的 MAC）；如需固定，可自行填写。\n\n在 LSPosed 中启用本模块并勾选 Aimon（com.aimon.toys），强制停止 Aimon 后重新打开即生效。WebSocket 留空时自动按 HTTP 域名推导 ws(s)://域名/ws。</string>
 </resources>
