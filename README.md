@@ -1,5 +1,7 @@
 # AimonDomainHook
 
+> 预编译 APK 请到 [Releases](https://github.com/zxh1575/AimonDomainHook/releases/latest) 下载（v1.0，v2/v3 签名），源码可自行按下方步骤构建。
+
 基于 **LSPosed / Xposed** 的 `com.aimon.toys`（Aimon）非侵入式功能模块：不修改、不重签目标 APK，通过 Hook 实现服务器切换、设备绑定校验绕过、内置本机 AI 服务、角色提示词抓取、OTA 固件提取、直连 BLE 动作控制等功能。
 
 模块设置页采用 **Material You** 动态取色（仅模块自身，不改变 Aimon 主题），应用名为 `aimonhook`。
