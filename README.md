@@ -1,6 +1,6 @@
 # AimonDomainHook
 
-> 预编译 APK 请到 [Releases](https://github.com/zxh1575/AimonDomainHook/releases/latest) 下载（v1.0，v2/v3 签名），源码可自行按下方步骤构建。
+> 预编译产物见 [Releases](https://github.com/zxh1575/AimonDomainHook/releases/latest)：`AimonDomainHook.apk`（v1.0，v2/v3 签名）与可选离线语音包 `AimonSTT-Pack.zip`（Vosk small-cn-0.22，按需导入）。源码可自行按下方步骤构建。
 
 基于 **LSPosed / Xposed** 的 `com.aimon.toys`（Aimon）非侵入式功能模块：不修改、不重签目标 APK，通过 Hook 实现服务器切换、设备绑定校验绕过、内置本机 AI 服务、角色提示词抓取、OTA 固件提取、直连 BLE 动作控制等功能。
 
@@ -67,7 +67,7 @@ EOF
 | JNA | `stt_jars/jna-classes.jar`、`stt_libs/*/libjnidispatch.so` | Apache-2.0 / LGPL-2.1（java-native-access/jna） |
 | Opus / Concentus | 运行时反射调用 Aimon 自带类 | 未随本仓库分发 |
 
-离线中文模型 `vosk-model-small-cn-0.22` 来自 Alf Cepeda 的 Vosk 模型库（Apache-2.0），未包含在仓库内，请按需自行获取后使用 `build_stt_pack.sh` 打包。
+离线中文模型 `vosk-model-small-cn-0.22` 来自 Alf Cepeda 的 Vosk 模型库（Apache-2.0），模型未包含在仓库内；可直接从 Releases 下载已打好的 `AimonSTT-Pack.zip`，或自行获取模型后用 `build_stt_pack.sh` 打包。
 
 ## 许可与免责声明
 
