@@ -45,8 +45,9 @@ public class MainHook implements IXposedHookLoadPackage {
     // 新设备默认不预置 MAC，由用户在设置页自行填写；留空时由拦截器从请求体读取实际扫码设备 MAC
     private static final long DEFAULT_DEVICE_ID = 10001L;
 
-    // 首页图片替换（Material You 动态取色只作用于模块自身设置页，不改 Aimon 主题）
+    // 首页图片替换与 Aimon 本体 Material You 动态取色（独立开关）
     private static final String KEY_REPLACE_IMAGES = "replace_images";
+    private static final String KEY_AIMON_MATERIAL_YOU = "aimon_material_you";
 
     // 角色设定抓取（独立开关：把服务端下发的 roleName / roleDesc 写入 role_capture.log）
     private static final String KEY_CAPTURE_ROLE = "capture_role";
@@ -97,6 +98,7 @@ public class MainHook implements IXposedHookLoadPackage {
         String deviceMac;
         long deviceId;
         boolean replaceImages;
+        boolean aimonMaterialYou;
         boolean captureRole;
         boolean otaExtract;
         boolean otaBlockFlash;
@@ -119,6 +121,7 @@ public class MainHook implements IXposedHookLoadPackage {
             bypassDevice = sp.getBoolean(KEY_BYPASS_DEVICE, true);
             deviceMac = trim(sp.getString(KEY_DEVICE_MAC, ""));
             replaceImages = sp.getBoolean(KEY_REPLACE_IMAGES, true);
+            aimonMaterialYou = sp.getBoolean(KEY_AIMON_MATERIAL_YOU, false);
             captureRole = sp.getBoolean(KEY_CAPTURE_ROLE, false);
             otaExtract = sp.getBoolean(KEY_OTA_EXTRACT, true);
             otaBlockFlash = sp.getBoolean(KEY_OTA_BLOCK_FLASH, true);
@@ -150,6 +153,7 @@ public class MainHook implements IXposedHookLoadPackage {
             bypassDevice = true;
             deviceMac = "";
             replaceImages = true;
+            aimonMaterialYou = false;
             captureRole = false;
             otaExtract = true;
             otaBlockFlash = true;
@@ -237,6 +241,9 @@ public class MainHook implements IXposedHookLoadPackage {
 
         // 首页图片替换（不改 Aimon 主题配色）
         ResourceHook.install(lpparam, replaceImages);
+
+        // Aimon 本体 Material You 动态取色（独立开关，默认关，重启 Aimon 生效）
+        MaterialYouHook.install(lpparam, aimonMaterialYou);
 
         // 角色设定抓取（独立开关，与其它功能互不干扰）
         if (captureRole) {

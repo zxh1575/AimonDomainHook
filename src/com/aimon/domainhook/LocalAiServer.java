@@ -420,7 +420,7 @@ public class LocalAiServer {
                 String sentence = sentences.get(i);
                 boolean isLast = (i == sentences.size() - 1);
                 if (useTts) {
-                    byte[] ogg = DashScopeTts.synthesize(cfg.ttsApiKey, cfg.ttsModel, sentence);
+                    byte[] ogg = DashScopeTts.synthesize(cfg.appClassLoader, cfg.ttsApiKey, cfg.ttsModel, sentence);
                     if (ogg != null && ogg.length > 0) {
                         // 1) tts_slice 文本元数据（必须先于二进制帧，配对 pendingIncomingTtsSlice）
                         JSONObject meta = new JSONObject();

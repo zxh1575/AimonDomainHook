@@ -39,9 +39,11 @@ public class DashScopeTts {
     private static final Charset UTF8 = Charset.forName("UTF-8");
     private static final Charset ISO = Charset.forName("ISO-8859-1");
 
-    private static final int SAMPLE_RATE = 48000;
-    private static final int FRAME_SAMPLES = 960; // 20ms @48kHz
-    private static final int PRE_SKIP = 312;      // Opus 48kHz 默认 lookahead
+    // 与 Aimon 官方 ServerSliceReceiver / AiAudioPlayer 完全一致：16kHz / mono / 960 samples(60ms) / preSkip=312
+    private static final int SAMPLE_RATE = 16000;
+    private static final int TTS_FETCH_RATE = 48000; // 百炼 Sambert 请求采样率
+    private static final int FRAME_SAMPLES = 960;    // 60ms @16kHz
+    private static final int PRE_SKIP = 312;
     private static final int[] CRC_TABLE = new int[256];
 
     static {
@@ -54,8 +56,16 @@ public class DashScopeTts {
         }
     }
 
+    /** 最近一次 Opus 编码失败的异常详情，供控制日志展示 */
+    static String lastEncodeError = "";
+
     /** 合成文本 -> Ogg/Opus 字节；失败返回 null 并记录日志 */
     public static byte[] synthesize(String apiKey, String model, String text) {
+        return synthesize(null, apiKey, model, text);
+    }
+
+    /** 合成文本 -> Ogg/Opus 字节（传入 Aimon ClassLoader 以反射 Concentus） */
+    public static byte[] synthesize(ClassLoader appCl, String apiKey, String model, String text) {
         if (apiKey == null || apiKey.trim().isEmpty()) return null;
         if (text == null || text.trim().isEmpty()) return null;
         if (model == null || model.trim().isEmpty()) model = "sambert-zhide-v1";
@@ -65,8 +75,12 @@ public class DashScopeTts {
                 log("TTS 未取到 PCM 音频");
                 return null;
             }
-            List<byte[]> packets = encodeOpus(pcm);
-            if (packets == null || packets.isEmpty()) return null;
+            pcm = resampleLinear(pcm, TTS_FETCH_RATE, SAMPLE_RATE);
+            List<byte[]> packets = encodeOpus(appCl, pcm);
+            if (packets == null || packets.isEmpty()) {
+                log("TTS Opus 编码失败: " + lastEncodeError);
+                return null;
+            }
             byte[] ogg = muxOggPackets(packets);
             log("TTS 合成成功 | model=" + model + " | pcm=" + pcm.length + "B | ogg=" + ogg.length + "B");
             return ogg;
@@ -128,7 +142,7 @@ public class DashScopeTts {
             payload.put("model", model);
             org.json.JSONObject params = new org.json.JSONObject();
             params.put("format", "pcm");
-            params.put("sample_rate", SAMPLE_RATE);
+            params.put("sample_rate", TTS_FETCH_RATE);
             payload.put("parameters", params);
             payload.put("input", new org.json.JSONObject().put("text", text));
             run.put("header", hdrObj);
@@ -163,14 +177,31 @@ public class DashScopeTts {
         }
     }
 
-    /** 反射调用 Aimon 自带 Concentus OpusEncoder，把 48kHz PCM 编码为 Opus 包列表（保留每包边界） */
     static List<byte[]> encodeOpus(byte[] pcmBytes) {
+        return encodeOpus(null, pcmBytes);
+    }
+
+    /**
+     * 反射调用 Aimon 自带 Concentus OpusEncoder，把 48kHz PCM 编码为 Opus 包列表（保留每包边界）。
+     * LSPosed 模块类与 Aimon 类可能不在同一 ClassLoader，必须用 Aimon 的 appClassLoader 显式加载。
+     * 参数与 Aimon 自身 AiChatApi.ensureVoiceEncoder() 完全一致：48kHz / mono / OPUS_APPLICATION_VOIP。
+     */
+    static List<byte[]> encodeOpus(ClassLoader appCl, byte[] pcmBytes) {
+        lastEncodeError = "";
         try {
-            Class<?> encoderCls = Class.forName("io.github.jaredmdobson.concentus.OpusEncoder");
-            Class<?> appCls = Class.forName("io.github.jaredmdobson.concentus.OpusApplication");
+            ClassLoader loader = findConcentusLoader(appCl);
+            if (loader == null) {
+                lastEncodeError = "找不到 Concentus 类（ClassLoader 隔离）";
+                log("Opus 编码异常: " + lastEncodeError);
+                return null;
+            }
+            Class<?> encoderCls = Class.forName("io.github.jaredmdobson.concentus.OpusEncoder", true, loader);
+            Class<?> appCls = Class.forName("io.github.jaredmdobson.concentus.OpusApplication", true, loader);
             Object app = Enum.valueOf((Class<? extends Enum>) appCls, "OPUS_APPLICATION_AUDIO");
             Object encoder = encoderCls.getConstructor(int.class, int.class, appCls)
                     .newInstance(SAMPLE_RATE, 1, app);
+            // 对齐 Aimon 官方 ServerSliceReceiver.initTranscoders 的编码器配置
+            configureEncoder(loader, encoder);
             java.lang.reflect.Method encode = encoderCls.getMethod("encode",
                     short[].class, int.class, int.class, byte[].class, int.class, int.class);
 
@@ -193,11 +224,81 @@ public class DashScopeTts {
                     packets.add(one);
                 }
             }
+            if (packets.isEmpty()) lastEncodeError = "编码器未输出任何包";
             return packets;
         } catch (Throwable t) {
-            log("Opus 编码异常: " + t);
+            Throwable cause = t;
+            while (cause.getCause() != null && cause.getCause() != cause) cause = cause.getCause();
+            lastEncodeError = String.valueOf(cause);
+            log("Opus 编码异常: " + t + (cause != t ? " | cause=" + cause : ""));
             return null;
         }
+    }
+
+    /** 反射调用 Concentus 的调参方法，失败仅忽略，保证基础编码可用 */
+    private static void configureEncoder(ClassLoader loader, Object encoder) {
+        trySetEnum(loader, encoder, "setForceMode", "io.github.jaredmdobson.concentus.OpusMode", "MODE_CELT_ONLY");
+        trySetEnum(loader, encoder, "setBandwidth", "io.github.jaredmdobson.concentus.OpusBandwidth", "OPUS_BANDWIDTH_WIDEBAND");
+        trySetEnum(loader, encoder, "setExpertFrameDuration", "io.github.jaredmdobson.concentus.OpusFramesize", "OPUS_FRAMESIZE_10_MS");
+        trySet(encoder, "setBitrate", new Class<?>[]{int.class}, new Object[]{16000});
+        trySet(encoder, "setUseVBR", new Class<?>[]{boolean.class}, new Object[]{false});
+        trySet(encoder, "setUseConstrainedVBR", new Class<?>[]{boolean.class}, new Object[]{false});
+    }
+
+    private static void trySetEnum(ClassLoader loader, Object encoder, String method, String enumName, String value) {
+        try {
+            Class<?> ec = Class.forName(enumName, true, loader);
+            Object ev = Enum.valueOf((Class<? extends Enum>) ec, value);
+            trySet(encoder, method, new Class<?>[]{ec}, new Object[]{ev});
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void trySet(Object encoder, String method, Class<?>[] types, Object[] args) {
+        try {
+            encoder.getClass().getMethod(method, types).invoke(encoder, args);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 16bit 单声道 PCM 线性插值重采样 */
+    private static byte[] resampleLinear(byte[] src, int fromRate, int toRate) {
+        if (fromRate == toRate) return src;
+        int inFrames = src.length / 2;
+        if (inFrames == 0) return src;
+        int outFrames = Math.max(1, (int) Math.round((double) inFrames * toRate / fromRate));
+        byte[] out = new byte[outFrames * 2];
+        double ratio = (double) fromRate / toRate;
+        for (int i = 0; i < outFrames; i++) {
+            double pos = i * ratio;
+            int f0 = Math.min((int) pos, inFrames - 1);
+            int f1 = Math.min(f0 + 1, inFrames - 1);
+            double frac = pos - f0;
+            int s0 = (short) ((src[f0 * 2 + 1] & 0xff) << 8 | (src[f0 * 2] & 0xff));
+            int s1 = (short) ((src[f1 * 2 + 1] & 0xff) << 8 | (src[f1 * 2] & 0xff));
+            int v = (int) Math.max(-32768, Math.min(32767, s0 * (1.0 - frac) + s1 * frac));
+            out[i * 2] = (byte) (v & 0xff);
+            out[i * 2 + 1] = (byte) ((v >> 8) & 0xff);
+        }
+        return out;
+    }
+
+    /** 依次尝试 Aimon ClassLoader、模块自身 ClassLoader、线程上下文 ClassLoader */
+    private static ClassLoader findConcentusLoader(ClassLoader appCl) {
+        ClassLoader[] candidates = new ClassLoader[] {
+                appCl,
+                DashScopeTts.class.getClassLoader(),
+                Thread.currentThread().getContextClassLoader()
+        };
+        for (ClassLoader c : candidates) {
+            if (c == null) continue;
+            try {
+                Class.forName("io.github.jaredmdobson.concentus.OpusEncoder", false, c);
+                return c;
+            } catch (Throwable ignored) {
+            }
+        }
+        return null;
     }
 
     /** 将 Opus 包序列封装为标准 Ogg/Opus 容器（每帧 960 samples，granule 累加） */
@@ -229,14 +330,14 @@ public class DashScopeTts {
         byte[] p1 = makePage(tags.toByteArray(), 0, serial, pageSeq++, 0x00);
         ogg.write(p1, 0, p1.length);
 
-        // Audio pages：每页最多 20 个包（400ms 一组），便于流式切片
+        // Audio pages：每页最多 10 个包（600ms 一组），与 Aimon voiceFramesPerPage 一致，便于流式切片
         int granule = 0;
         List<byte[]> batch = new ArrayList<byte[]>();
         for (int i = 0; i < packets.size(); i++) {
             batch.add(packets.get(i));
             granule += FRAME_SAMPLES;
             boolean isLast = (i == packets.size() - 1);
-            if (batch.size() >= 20 || isLast) {
+            if (batch.size() >= 10 || isLast) {
                 int type = isLast ? 0x04 : 0x00; // EOS on final page
                 byte[] pa = makePageBatch(batch, granule, serial, pageSeq++, type);
                 ogg.write(pa, 0, pa.length);

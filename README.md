@@ -4,13 +4,13 @@
 
 基于 **LSPosed / Xposed** 的 `com.aimon.toys`（Aimon）非侵入式功能模块：不修改、不重签目标 APK，通过 Hook 实现服务器切换、设备绑定校验绕过、内置本机 AI 服务、角色提示词抓取、OTA 固件提取、直连 BLE 动作控制等功能。
 
-模块设置页采用 **Material You** 动态取色（仅模块自身，不改变 Aimon 主题），应用名为 `aimonhook`。
+模块设置页采用 **Material You** 动态取色；「连接」页另提供独立开关，可让 **Aimon 本体**也启用 Material You（Android 12+，重启 Aimon 生效）。应用名为 `aimonhook`。
 
 ## 功能一览
 
 | 分页 | 功能 |
 |---|---|
-| 连接 | 一键切换「原厂备用 ihuatek / 自制服务器」、自定义 HTTP 与 WebSocket 地址、设备绑定校验绕过、设备 MAC（**新设备默认留空，可自行填写；留空放行任意设备**）、首页图片热替换 |
+| 连接 | 一键切换「原厂备用 ihuatek / 自制服务器」、自定义 HTTP 与 WebSocket 地址、设备绑定校验绕过、设备 MAC（**新设备默认留空，可自行填写；留空放行任意设备**）、首页图片热替换、**Aimon 本体 Material You 开关** |
 | 内置 AI | 在 Aimon 进程内启动 `127.0.0.1` WebSocket 服务，对接 OpenAI 兼容 LLM API，实时终端日志、root 一键重启 Aimon |
 | 语音 | 按需导入离线中文 STT 资源包（Vosk small-cn-0.22，模型与 APK 分离）、阿里云百炼 Sambert TTS |
 | 抓取 | 抓取服务端下发的角色设定 `roleName` / `roleDesc` 到 `role_capture.log`，可一键填入内置 AI 提示词 |

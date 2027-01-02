@@ -26,7 +26,7 @@ import de.robv.android.xposed.XposedHelpers;
  */
 public final class AudioPlayback {
 
-    private static final int TARGET_RATE = 48000;
+    private static final int TARGET_RATE = 16000;
     private static final int MAX_SECONDS = 120;
     private static final String COORDINATOR = "com.aimon.toys.ai.SdkOggPlaybackCoordinator";
 
@@ -39,8 +39,10 @@ public final class AudioPlayback {
             if (!f.exists() || f.length() < 16) return "播放失败：音频文件不存在或为空";
             byte[] pcm = decodePcm(filePath);
             if (pcm == null || pcm.length < 2400) return "播放失败：未解出有效 PCM";
-            List<byte[]> packets = DashScopeTts.encodeOpus(pcm);
-            if (packets == null || packets.isEmpty()) return "播放失败：Opus 编码失败";
+            List<byte[]> packets = DashScopeTts.encodeOpus(cl, pcm);
+            if (packets == null || packets.isEmpty()) {
+                return "播放失败：Opus 编码失败（" + DashScopeTts.lastEncodeError + "）";
+            }
             byte[] ogg = DashScopeTts.muxOggPackets(packets);
             if (ogg.length == 0) return "播放失败：Ogg 封装失败";
 

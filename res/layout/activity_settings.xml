@@ -308,10 +308,20 @@
                 android:textColor="@color/md_on_surface"
                 android:buttonTint="@color/md_primary" />
 
+            <Switch
+                android:id="@+id/sw_aimon_material_you"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Aimon 本体启用 Material You 动态取色（默认关，重启 Aimon 生效）"
+                android:textSize="13sp"
+                android:textColor="@color/md_on_surface"
+                android:buttonTint="@color/md_primary"
+                android:paddingTop="8dp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="本模块界面采用 Material You 动态取色，随系统壁纸与深浅色自动变化；Aimon 应用本身配色保持不变。"
+                android:text="模块设置页始终采用 Material You 动态取色。打开上方开关后，Aimon 的 Compose 主题也会跟随系统壁纸与深浅色变化（Android 12+ 生效，需强制停止并重启 Aimon）。"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp"
                 android:textColor="@color/md_on_surface_variant"

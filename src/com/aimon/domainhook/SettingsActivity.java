@@ -42,6 +42,7 @@ public class SettingsActivity extends Activity {
     private static final String KEY_DEVICE_MAC = "device_mac";
     private static final String KEY_DEVICE_ID = "device_id";
     private static final String KEY_REPLACE_IMAGES = "replace_images";
+    private static final String KEY_AIMON_MATERIAL_YOU = "aimon_material_you";
     private static final String KEY_CAPTURE_ROLE = "capture_role";
     private static final String KEY_OTA_EXTRACT = "ota_extract";
     private static final String KEY_OTA_BLOCK_FLASH = "ota_block_flash";
@@ -110,6 +111,7 @@ public class SettingsActivity extends Activity {
     private Switch cbBypassDevice;
     private EditText etDeviceMac;
     private Switch cbReplaceImages;
+    private Switch swAimonMaterialYou;
     private Switch swCaptureRole;
     private Switch swOtaExtract;
     private Switch swOtaBlockAutoCheck;
@@ -148,6 +150,7 @@ public class SettingsActivity extends Activity {
         cbBypassDevice = findViewById(R.id.cb_bypass_device);
         etDeviceMac = findViewById(R.id.et_device_mac);
         cbReplaceImages = findViewById(R.id.cb_replace_images);
+        swAimonMaterialYou = findViewById(R.id.sw_aimon_material_you);
         swCaptureRole = findViewById(R.id.sw_capture_role);
         swOtaExtract = findViewById(R.id.sw_ota_extract);
         swOtaBlockAutoCheck = findViewById(R.id.sw_ota_block_auto_check);
@@ -178,6 +181,7 @@ public class SettingsActivity extends Activity {
         cbBypassDevice.setChecked(sp.getBoolean(KEY_BYPASS_DEVICE, true));
         etDeviceMac.setText(sp.getString(KEY_DEVICE_MAC, DEFAULT_MAC));
         cbReplaceImages.setChecked(sp.getBoolean(KEY_REPLACE_IMAGES, true));
+        swAimonMaterialYou.setChecked(sp.getBoolean(KEY_AIMON_MATERIAL_YOU, false));
         swCaptureRole.setChecked(sp.getBoolean(KEY_CAPTURE_ROLE, false));
         swOtaExtract.setChecked(sp.getBoolean(KEY_OTA_EXTRACT, true));
         swOtaBlockAutoCheck.setChecked(sp.getBoolean(KEY_OTA_BLOCK_AUTO_CHECK, true));
@@ -215,6 +219,7 @@ public class SettingsActivity extends Activity {
                 cbBypassDevice.setChecked(true);
                 etDeviceMac.setText(DEFAULT_MAC);
                 cbReplaceImages.setChecked(true);
+                swAimonMaterialYou.setChecked(false);
                 swCaptureRole.setChecked(false);
                 swOtaExtract.setChecked(true);
                 swOtaBlockAutoCheck.setChecked(true);
@@ -845,6 +850,7 @@ public class SettingsActivity extends Activity {
                 .putString(KEY_DEVICE_MAC, etDeviceMac.getText().toString().trim())
                 .putString(KEY_DEVICE_ID, DEFAULT_DEVICE_ID)
                 .putBoolean(KEY_REPLACE_IMAGES, cbReplaceImages.isChecked())
+                .putBoolean(KEY_AIMON_MATERIAL_YOU, swAimonMaterialYou.isChecked())
                 .putBoolean(KEY_CAPTURE_ROLE, swCaptureRole.isChecked())
                 .putBoolean(KEY_OTA_EXTRACT, swOtaExtract.isChecked())
                 .putBoolean(KEY_OTA_BLOCK_AUTO_CHECK, swOtaBlockAutoCheck.isChecked())
@@ -955,6 +961,7 @@ public class SettingsActivity extends Activity {
         tvStatus.setText("HTTP = " + base + "\nWS   = " + ws
                 + "\n设备校验绕过 = " + dev
                 + "\n首页图片替换 = " + (cbReplaceImages.isChecked() ? "开" : "关")
+                + "\nAimon Material You = " + (swAimonMaterialYou.isChecked() ? "开（重启 Aimon 生效）" : "关")
                 + "\n角色设定抓取 = " + (swCaptureRole.isChecked() ? "开（role_capture.log）" : "关")
                 + "\nOTA 自动检查 = " + (swOtaBlockAutoCheck.isChecked() ? "已阻止" : "放行")
                 + "\nOTA 提取 = " + (swOtaExtract.isChecked()
