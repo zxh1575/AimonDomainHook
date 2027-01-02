@@ -1,6 +1,6 @@
 # AimonDomainHook
 
-> 预编译产物见 [Releases](https://github.com/zxh1575/AimonDomainHook/releases/latest)：`AimonDomainHook.apk`（v1.0，v2/v3 签名）与可选离线语音包 `AimonSTT-Pack.zip`（Vosk small-cn-0.22，按需导入）。源码可自行按下方步骤构建。
+> 预编译产物见 [Releases](https://github.com/zxh1575/AimonDomainHook/releases/latest)：`AimonDomainHook.apk`（v1.0.1，v2/v3 签名）与可选离线语音包 `AimonSTT-Pack.zip`（Vosk small-cn-0.22，按需导入）。源码可自行按下方步骤构建。
 
 基于 **LSPosed / Xposed** 的 `com.aimon.toys`（Aimon）非侵入式功能模块：不修改、不重签目标 APK，通过 Hook 实现服务器切换、设备绑定校验绕过、内置本机 AI 服务、角色提示词抓取、OTA 固件提取、直连 BLE 动作控制等功能。
 
@@ -15,7 +15,7 @@
 | 语音 | 按需导入离线中文 STT 资源包（Vosk small-cn-0.22，模型与 APK 分离）、阿里云百炼 Sambert TTS |
 | 抓取 | 抓取服务端下发的角色设定 `roleName` / `roleDesc` 到 `role_capture.log`，可一键填入内置 AI 提示词 |
 | OTA | 默认阻止自动 OTA 检查与刷机，只提取固件下载链接、版本、摘要与 `update.zip` |
-| 控制 | 直连 BLE 下发 8 个动作（绕过语音 / WS / LLM）、自定义动作 Key、模拟打卡 |
+| 控制 | 直连 BLE 下发 8 个动作（绕过语音 / WS / LLM）、自定义动作 Key、**播放本地任意音频**（MediaCodec 解码 → Opus/Ogg → BLE 分片）、模拟打卡 |
 
 详细功能说明见 [aimon_module_readme.md](aimon_module_readme.md)。
 

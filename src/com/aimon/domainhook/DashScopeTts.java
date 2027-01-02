@@ -164,7 +164,7 @@ public class DashScopeTts {
     }
 
     /** 反射调用 Aimon 自带 Concentus OpusEncoder，把 48kHz PCM 编码为 Opus 包列表（保留每包边界） */
-    private static List<byte[]> encodeOpus(byte[] pcmBytes) {
+    static List<byte[]> encodeOpus(byte[] pcmBytes) {
         try {
             Class<?> encoderCls = Class.forName("io.github.jaredmdobson.concentus.OpusEncoder");
             Class<?> appCls = Class.forName("io.github.jaredmdobson.concentus.OpusApplication");

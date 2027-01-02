@@ -1,4 +1,4 @@
-# Aimon 模块 + 自建 AI 聊天服务端（v1.0）
+# Aimon 模块 + 自建 AI 聊天服务端（v1.0.1）
 
 ## 文件说明
 - `AimonDomainHook.apk`：LSPosed 模块（域名重定向 + 设备绑定校验绕过 + 首页图片替换 + 内置本机 AI 服务器 + 角色设定抓取 Hook + **OTA 固件与下载链接提取** + **强制控制（直发 BLE 动作 / 模拟打卡）** + 法务链接重定向 + 阿里云百炼 TTS 语音合成；**模块设置页采用 Material You 动态取色主题，Aimon 应用本身配色不变**；主页狐狸已恢复原厂蓝色：`character_default.png` 为原厂蓝狐狸，`home_top.png` 为保留的暖橙倾斜卡片 + 原厂蓝狐狸；**APK 已瘦身至约 1.2MB，离线 STT 模型与 so 不再内置**）
@@ -18,8 +18,8 @@
 7. 内置 AI 服务器（独立开关）：在 Aimon 进程内本机 127.0.0.1 起 WebSocket 服务，自动接管 AI 对话，设置页填 Base URL / API Key / 模型名即可，配实时终端日志与 root 一键重启 Aimon，无需 Termux 或外部服务器
 8. 离线语音识别 STT（资源包与 APK 分离，独立开关默认关）：APK 不含 66MB 模型与 17MB native 库；需要时先在「语音」页点「导入 STT 包」选择 `AimonSTT-Pack.zip`，模块自动解压到 `/data/user/0/com.aimon.toys/files/aimon_hook/stt_pack/`（可随时点「删除 STT 包」释放空间）。导入后开启开关并重启 Aimon，Vosk small-cn-0.22 + Aimon 自带 Opus 解码器把上传的 Ogg/Opus 语音在本机识别成中文，无需任何 Key 或联网；识别失败时自动回退云端 `/audio/transcriptions`
 9. Material You：只用于**模块自己的设置界面**（Android 12+ 跟随系统壁纸动态取色，支持深色模式；低版本静态回退），不改 Aimon 的主题配色
-10. 底部导航栏：设置页 6 个 Material You 底部导航分页——「连接」（域名/设备/首页外观/当前生效配置）、「内置 AI」（服务器配置与终端日志）、「语音」（STT 资源包导入/删除 + 离线 STT 开关 + 百炼 TTS）、「抓取」（角色设定抓取）、「OTA」（固件与下载链接提取）、「控制」（强制动作与模拟打卡）；保存/重置按钮常驻在导航栏上方，切换分页不丢失未保存内容，按返回键先回「连接」页
-11. 强制控制（「控制」页）：在 `com.aimon.toys.GachamonApp.onCreate` 注册进程内广播接收器，设置页发显式广播后直接反射调用 `FissionSdkBleManage.getInstance().setOrderAnim(PbApi$ai_pet_order_anim_key_t)`，完全绕过语音识别、WebSocket 与大模型，需 BLE 已连接且启用模块后重启 Aimon 一次。内置 8 个动作一键按钮：坐下 `act_sit`、趴下 `act_down`、乖 `act_good`、你好 `act_hi`、握手 `act_shake`、跳 `act_jump`、亲亲 `act_kiss`、摇尾巴 `act_wag`；也支持输入 `act_*` 或 `AI_PET_ORDER_ANIM_*` 直接下发，并可查询 BLE 连接状态。另有「触发模拟打卡」调用原包 `CheckInManager.handleOnStartCheckInEventDebug()`（内置调试坐标 31.979383, 118.763625），会真实向服务器写打卡记录，请谨慎使用。所有执行结果写入 `force_control.log`
+10. 底部导航栏：设置页 6 个 Material You 底部导航分页——「连接」（域名/设备/首页外观/当前生效配置）、「内置 AI」（服务器配置与终端日志）、「语音」（STT 资源包导入/删除 + 离线 STT 开关 + 百炼 TTS）、「抓取」（角色设定抓取）、「OTA」（固件与下载链接提取）、「控制」（强制动作、播放本地音频与模拟打卡）；保存/重置按钮常驻在导航栏上方，切换分页不丢失未保存内容，按返回键先回「连接」页
+11. 强制控制（「控制」页）：在 `com.aimon.toys.GachamonApp.onCreate` 注册进程内广播接收器，设置页发显式广播后直接反射调用 `FissionSdkBleManage.getInstance().setOrderAnim(PbApi$ai_pet_order_anim_key_t)`，完全绕过语音识别、WebSocket 与大模型，需 BLE 已连接且启用模块后重启 Aimon 一次。内置 8 个动作一键按钮：坐下 `act_sit`、趴下 `act_down`、乖 `act_good`、你好 `act_hi`、握手 `act_shake`、跳 `act_jump`、亲亲 `act_kiss`、摇尾巴 `act_wag`；也支持输入 `act_*` 或 `AI_PET_ORDER_ANIM_*` 直接下发，并可查询 BLE 连接状态。新增「播放本地音频」：选择手机上的 mp3/wav/m4a/aac/ogg/amr 等音频（最长 120 秒、≤20MB），用 Android MediaCodec 解码并重采样为 48kHz 单声道 PCM，复用百炼 TTS 的 Concentus OpusEncoder + Ogg 封装，经 `SdkOggPlaybackCoordinator.enqueueSlice()` / `markSourceFinished()` 分片推送玩具喇叭播放，完全绕过语音识别、WebSocket、LLM 与云端 Key，支持「停止播放」。另有「触发模拟打卡」调用原包 `CheckInManager.handleOnStartCheckInEventDebug()`（内置调试坐标 31.979383, 118.763625），会真实向服务器写打卡记录，请谨慎使用。所有执行结果写入 `force_control.log`
 12. OTA 固件与下载链接提取（独立开关，默认开）：**默认开启「阻止自动 OTA 检查」**，直接拦截 `FissionOTAHelper.startCheckOta()` / `checkOtaTask()`，避免进入设备升级页或蓝牙重连时自动请求 `GET /app-api/device/ota/task/record/check-latest` 导致误触发与日志刷屏；仅记录含有效下载 URL 的响应（404 / `data:null` 不再写入），日志上限 200 行。抓取固件时先关闭「阻止自动 OTA 检查」并重启 Aimon，再到「设置 → 设备升级」检查下载；模块把固件 URL/版本/大小/摘要/描述写入 `ota_url.txt`、`ota_task.json`、`ota_extract.log`，并在 Aimon 删除临时文件前把 `<version>/update.zip` 与解压后的 `ota_file/` 复制到 `aimon_hook/ota_extract/<version>/`，设置页可一键导出到 `/sdcard/Download/aimon_ota/`。「只提取不刷机」默认开，同时拦截 `OTAViewModel.startOTA()` 与 `FissionOTAHelper.startOTA(File)` 的 BLE 固件推送；需要正常 OTA 时再关闭该开关
 
 ## 安装

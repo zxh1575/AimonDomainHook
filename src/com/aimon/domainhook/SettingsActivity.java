@@ -72,6 +72,9 @@ public class SettingsActivity extends Activity {
     private static final String AI_LOG_PATH = "/sdcard/Android/data/com.aimon.toys/files/aimon_hook/ai_server.log";
     private static final String ROLE_LOG_PATH = "/sdcard/Android/data/com.aimon.toys/files/aimon_hook/role_capture.log";
     private static final int REQ_IMPORT_STT = 4201;
+    private static final int REQ_PICK_AUDIO = 4202;
+    private static final String AUDIO_TMP_PATH = "/data/local/tmp/aimon_hook_audio.bin";
+    private static final int MAX_AUDIO_BYTES = 20 * 1024 * 1024;
     private static final String STT_TMP_ZIP = "/data/local/tmp/aimon_stt_import.zip";
     private static final String STT_STAGE = "/data/local/tmp/aimon_stt_stage";
 
@@ -451,10 +454,15 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != REQ_IMPORT_STT || resultCode != RESULT_OK || data == null || data.getData() == null) {
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) {
             return;
         }
         final Uri uri = data.getData();
+        if (requestCode == REQ_PICK_AUDIO) {
+            importAndPlayAudio(uri);
+            return;
+        }
+        if (requestCode != REQ_IMPORT_STT) return;
         tvSttStatus.setText("资源包状态：正在解压导入，请稍候…");
         runInBackground(new Runnable() {
             @Override
@@ -631,6 +639,28 @@ public class SettingsActivity extends Activity {
             }
         });
 
+        findViewById(R.id.btn_play_audio).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent picker = new Intent(Intent.ACTION_GET_CONTENT);
+                picker.setType("audio/*");
+                picker.addCategory(Intent.CATEGORY_OPENABLE);
+                try {
+                    startActivityForResult(Intent.createChooser(picker, "选择要播放的音频"), REQ_PICK_AUDIO);
+                } catch (Throwable t) {
+                    Toast.makeText(SettingsActivity.this, "无法打开文件选择器: " + t, Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+        findViewById(R.id.btn_stop_audio).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                sendForceCommand("stop_audio", null, null);
+                Toast.makeText(SettingsActivity.this, "已发送停止播放指令", Toast.LENGTH_SHORT).show();
+            }
+        });
+
         findViewById(R.id.btn_refresh_control_log).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -654,9 +684,14 @@ public class SettingsActivity extends Activity {
 
     /** 发送显式广播到 Aimon 进程，由 ForceControlHook 注册的接收器执行 */
     private void sendForceCommand(final String cmd, final String key) {
+        sendForceCommand(cmd, key, null);
+    }
+
+    private void sendForceCommand(final String cmd, final String key, final String path) {
         Intent intent = new Intent(ForceControlHook.ACTION).setPackage("com.aimon.toys");
         intent.putExtra("cmd", cmd);
         if (key != null) intent.putExtra("key", key);
+        if (path != null) intent.putExtra("path", path);
         sendBroadcast(intent);
         mainHandler.postDelayed(new Runnable() {
             @Override
@@ -664,6 +699,59 @@ public class SettingsActivity extends Activity {
                 refreshControlLog();
             }
         }, 600);
+    }
+
+    /** 读取选中的音频并用 root 写入 /data/local/tmp，再通知 Aimon 进程解码播放 */
+    private void importAndPlayAudio(final Uri uri) {
+        Toast.makeText(this, "正在读取音频并转码下发，请稍候…", Toast.LENGTH_SHORT).show();
+        runInBackground(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    InputStream is = getContentResolver().openInputStream(uri);
+                    if (is == null) throw new IllegalStateException("无法读取所选音频");
+                    ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                    byte[] buf = new byte[65536];
+                    int n;
+                    while ((n = is.read(buf)) > 0) {
+                        if (bos.size() + n > MAX_AUDIO_BYTES) {
+                            is.close();
+                            throw new IllegalStateException("音频超过 20MB 限制");
+                        }
+                        bos.write(buf, 0, n);
+                    }
+                    is.close();
+                    byte[] data = bos.toByteArray();
+                    if (data.length < 16) throw new IllegalStateException("音频文件为空");
+
+                    Process p = Runtime.getRuntime().exec(new String[]{
+                            "su", "-c", "cat > \"" + AUDIO_TMP_PATH + "\" && chmod 644 \"" + AUDIO_TMP_PATH + "\""
+                    });
+                    OutputStream os = p.getOutputStream();
+                    os.write(data);
+                    os.close();
+                    int rc = p.waitFor();
+                    if (rc != 0) throw new IllegalStateException("写入临时音频失败（需要 root）");
+
+                    sendForceCommand("play_audio", null, AUDIO_TMP_PATH);
+                    mainHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            Toast.makeText(SettingsActivity.this,
+                                    "已下发播放指令，请查看控制日志", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                } catch (final Throwable t) {
+                    mainHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            Toast.makeText(SettingsActivity.this,
+                                    "播放失败：" + t, Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
+            }
+        });
     }
 
     /** 刷新强制控制日志，并把最后一行同步到状态栏 */

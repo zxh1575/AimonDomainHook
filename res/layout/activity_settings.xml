@@ -1164,6 +1164,54 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:background="@drawable/bg_card"
+                    android:padding="16dp"
+                    android:layout_marginBottom="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="播放本地音频（直连 BLE）"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingBottom="4dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="选择手机上的音频文件（mp3 / wav / m4a / aac / ogg / amr 等，最长 120 秒），本机解码并重采样为 48kHz 单声道，编码成 Ogg/Opus 后经 SdkOggPlaybackCoordinator 分片推送玩具喇叭播放。不经过语音识别、WebSocket 或云端 API Key，只需 BLE 已连接。"
+                        android:textSize="12sp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:paddingBottom="10dp" />
+
+                    <Button
+                        android:id="@+id/btn_play_audio"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:text="选择音频并播放"
+                        android:textAllCaps="false"
+                        android:textColor="@color/md_on_primary"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btn_stop_audio"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_button_tonal"
+                        android:text="停止播放"
+                        android:textAllCaps="false"
+                        android:textColor="@color/md_on_secondary_container"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card"
                     android:padding="16dp">
 
                     <TextView

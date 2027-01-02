@@ -28,6 +28,8 @@ import de.robv.android.xposed.XposedHelpers;
  *   cmd=action  key=act_*             -> FissionSdkBleManage.setOrderAnim(枚举)
  *   cmd=action  key=AI_PET_ORDER_*    -> 直接按枚举名下发
  *   cmd=checkin                       -> CheckInManager.handleOnStartCheckInEventDebug()
+ *   cmd=play_audio  path=...          -> 任意本地音频转 Ogg/Opus 后经 BLE 播放
+ *   cmd=stop_audio                    -> 中止当前音频流
  *   cmd=status                        -> 查询 BLE 连接与打卡会话状态
  *
  * 所有动作绕过语音识别、WebSocket 和大模型，但需要 Aimon 已连接玩具蓝牙。
@@ -94,11 +96,12 @@ public final class ForceControlHook {
                 public void onReceive(Context context, final Intent intent) {
                     final String cmd = intent.getStringExtra("cmd");
                     final String key = intent.getStringExtra("key");
+                    final String path = intent.getStringExtra("path");
                     if (cmd == null) return;
                     new Thread(new Runnable() {
                         @Override
                         public void run() {
-                            handle(cl, cmd, key);
+                            handle(cl, cmd, key, path);
                         }
                     }, "aimon-force-control").start();
                 }
@@ -117,7 +120,7 @@ public final class ForceControlHook {
         }
     }
 
-    private static void handle(ClassLoader cl, String cmd, String key) {
+    private static void handle(ClassLoader cl, String cmd, String key, String path) {
         try {
             if ("status".equals(cmd)) {
                 Object ble = XposedHelpers.callStaticMethod(XposedHelpers.findClass(BLE_MANAGER, cl), "getInstance");
@@ -151,6 +154,20 @@ public final class ForceControlHook {
                 XposedHelpers.callMethod(ble, "setOrderAnim", enumVal);
                 appendLog("下发强制动作: " + key + " -> " + enumName
                         + (connected ? "（BLE 已连接）" : "（警告：BLE 未连接，指令可能无法送达）"));
+                return;
+            }
+
+            if ("play_audio".equals(cmd)) {
+                String result = AudioPlayback.play(cl, path);
+                appendLog("播放本地音频: " + result);
+                if (path != null) {
+                    try { new File(path).delete(); } catch (Throwable ignored) {}
+                }
+                return;
+            }
+
+            if ("stop_audio".equals(cmd)) {
+                appendLog("停止音频: " + AudioPlayback.stop(cl));
                 return;
             }
 
